@@ -32,3 +32,16 @@ WHERE products.UnitPrice = (SELECT MAX(products.UnitPrice)
                             FROM products);
 
 
+/* 5. List the order id, ship name, ship address, and shipping company name of every
+      order that shipped to Germany. */
+SELECT orders.OrderID, orders.ShipName, orders.ShipAddress, shippers.CompanyName
+FROM orders JOIN shippers ON orders.ShipVia = ShipperID
+WHERE orders.ShipCountry like '%Germany%';
+
+/* 6. List the order id, order date, ship name, ship address of all orders that ordered
+      "Sasquatch Ale" */
+SELECT orders.OrderID, OrderDate, ShipName, ShipAddress
+FROM orders JOIN `order details` ON orders.OrderID = `order details`.OrderID
+WHERE `order details`.ProductID = (SELECT products.ProductID
+                                   FROM products
+                                   WHERE ProductName like '%Sasquatch Ale%');
