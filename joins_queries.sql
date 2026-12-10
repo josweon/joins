@@ -21,3 +21,14 @@ ORDER BY ProductName;
       HINT:  Find the max price in a subquery and then use that in your more complex
       query that joins products with categories. */
 
+SELECT MAX(products.UnitPrice)
+FROM products;
+
+-- 263.50
+
+SELECT products.ProductName, categories.CategoryName
+FROM products JOIN categories ON products.CategoryID = categories.CategoryID
+WHERE products.UnitPrice = (SELECT MAX(products.UnitPrice)
+                            FROM products);
+
+
